@@ -1,0 +1,167 @@
+{
+  "name": "Unipile - Hosted Connection",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Run Hosted Connection",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "f34b0c79-16c0-497f-983d-51483216cde3",
+      "position": [
+        736,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Unipile Hosted Connection\n1. Enter your API base URL and provider in **Set Unipile DSN and Provider**.\n2. In **Create Hosted Auth Link**, select a Header Auth credential with header name `X-API-KEY` and your Unipile Access Token as its value.\n3. Click **Execute workflow**. Open the returned `url` privately and complete the provider sign-in.",
+        "height": 205,
+        "width": 650,
+        "color": 5
+      },
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "fb658ac5-73d2-4b92-855a-85150a3a06bc",
+      "position": [
+        704,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api31.unipile.com:16178/api/v1/chats",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "account_id",
+              "value": "Gmeoxa3EQcuu621g9klZqg"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-KEY",
+              "value": "Quj7Vwcs.h+POV6YHw8NQQ1lcVl+FGlqC9BAHS6Hd4mcUYEhkw18=  "
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        960,
+        480
+      ],
+      "id": "b57fd255-46da-4e89-b7b6-62a9c08e08a8",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api31.unipile.com:16178/api/v1/chats/NvM8eWB8XLG0ajkHcB3iiQ/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-KEY",
+              "value": "Quj7Vwcs.h+POV6YHw8NQQ1lcVl+FGlqC9BAHS6Hd4mcUYEhkw18=  "
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "Hi how are you"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1632,
+        464
+      ],
+      "id": "4223f8df-efa4-4b5b-988e-0da86844ea70",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst targetId = \"NvM8eWB8XLG0ajkHcB3iiQ\";\n\nconst records = $input.all().flatMap(item => item.json.items || []);\n\nconst filteredRecords = records.filter(record => record.id === targetId);\n\nreturn filteredRecords.map(record => ({\n  json: record\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        480
+      ],
+      "id": "af15c254-39ce-4167-9730-6f456e5b4019",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Run Hosted Connection": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a90d1415-dcf7-433e-b5c7-e0fc7ec21596",
+  "meta": {
+    "instanceId": "a03c7678428ef19ededbf912f16f7d5798ec7b9ab4c17f2a2def6a9e791e7215"
+  },
+  "nodeGroups": [],
+  "id": "AMVRr75E4MBVeGAW",
+  "tags": []
+}
